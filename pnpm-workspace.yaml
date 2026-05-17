@@ -1,0 +1,8 @@
+packages:
+  - 'packages/core'
+  - 'packages/llm'
+  - 'packages/traceability'
+  - 'packages/vscode-extension'
+  - 'packages/cli'
+  - 'packages/languages/*'
+  - 'packages/renderers/*'

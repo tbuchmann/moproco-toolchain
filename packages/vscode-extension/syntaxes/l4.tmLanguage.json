@@ -1,0 +1,61 @@
+{
+  "name": "l4",
+  "scopeName": "source.l4",
+  "fileTypes": [
+    ".l4.spec"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "name": "keyword.control.l4",
+      "match": "\\b(Boolean|Date|DateTime|Duration|Float|Int|String|UUID|bounded_context|chosen|decided|decision|depends_on|deprecated|fallback|inbound_port|list|optional|options|outbound_port|owns|proposed|rationale|ref|sla|status|tags|title)\\b"
+    },
+    {
+      "name": "string.quoted.double.l4",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.l4",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.l4"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.l4"
+            }
+          }
+        },
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.l4"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.l4"
+        }
+      ]
+    },
+    "string-character-escape": {
+      "name": "constant.character.escape.l4",
+      "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\\{[0-9A-Fa-f]+\\}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)"
+    }
+  }
+}

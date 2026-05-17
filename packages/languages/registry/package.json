@@ -1,0 +1,29 @@
+{
+  "name": "@sdd/languages-registry",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": { "import": "./dist/index.js", "types": "./dist/index.d.ts" }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "langium:generate": "langium generate",
+    "build": "npm run langium:generate && tsc -b",
+    "clean": "rm -rf dist src/generated",
+    "watch": "concurrently \"langium generate --watch\" \"tsc -b --watch\"",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "langium": "^3.0.0",
+    "@sdd/core": "*"
+  },
+  "devDependencies": {
+    "langium-cli": "^3.0.0",
+    "concurrently": "^8.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}

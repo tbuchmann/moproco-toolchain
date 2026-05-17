@@ -1,0 +1,61 @@
+{
+  "name": "l2",
+  "scopeName": "source.l2",
+  "fileTypes": [
+    ".l2.spec"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "name": "keyword.control.l2",
+      "match": "\\b(Boolean|Date|DateTime|Duration|Float|Int|String|UUID|accepted|action|actor|any|call|category|code|constraint|constraints|context|deprecated|emitted|error|event|functional|high|in|input|instances|list|low|measurable|medium|narrative|non-functional|of|optional|outcomes|parameters|priority|proposed|quality|quality_attribute|reason|ref|requirement|scenario|side_effects|sla_ref|state|statement|status|tags|threshold|timing|type|within)\\b"
+    },
+    {
+      "name": "string.quoted.double.l2",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.l2",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.l2"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.l2"
+            }
+          }
+        },
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.l2"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.l2"
+        }
+      ]
+    },
+    "string-character-escape": {
+      "name": "constant.character.escape.l2",
+      "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\\{[0-9A-Fa-f]+\\}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)"
+    }
+  }
+}

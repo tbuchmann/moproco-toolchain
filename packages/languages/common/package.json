@@ -1,0 +1,6 @@
+{
+  "name": "@sdd/languages-common",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Shared Langium grammar rules imported by all SDD DSL layers"
+}

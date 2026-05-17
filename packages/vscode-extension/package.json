@@ -1,0 +1,78 @@
+{
+  "name": "sdd-vscode",
+  "displayName": "Spec-Driven Development",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Programming Languages"],
+  "activationEvents": [
+    "onLanguage:l1", "onLanguage:l2", "onLanguage:l3",
+    "onLanguage:l4", "onLanguage:l5", "onLanguage:registry"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "contributes": {
+    "languages": [
+      { "id": "l1", "extensions": [".l1.spec"],          "aliases": ["SDD L1 Stakeholder"] },
+      { "id": "l2", "extensions": [".l2.spec"],          "aliases": ["SDD L2 Requirements"] },
+      { "id": "l3", "extensions": [".l3.spec"],          "aliases": ["SDD L3 Domain Model"] },
+      { "id": "l4", "extensions": [".l4.spec"],          "aliases": ["SDD L4 Architecture"] },
+      { "id": "l5", "extensions": [".l5.spec"],          "aliases": ["SDD L5 Contracts"] },
+      { "id": "registry", "extensions": [".global.registry", ".bc.registry"], "aliases": ["SDD Registry"] }
+    ],
+    "grammars": [
+      { "language": "l1",       "scopeName": "source.l1",       "path": "./syntaxes/l1.tmLanguage.json" },
+      { "language": "l2",       "scopeName": "source.l2",       "path": "./syntaxes/l2.tmLanguage.json" },
+      { "language": "l3",       "scopeName": "source.l3",       "path": "./syntaxes/l3.tmLanguage.json" },
+      { "language": "l4",       "scopeName": "source.l4",       "path": "./syntaxes/l4.tmLanguage.json" },
+      { "language": "l5",       "scopeName": "source.l5",       "path": "./syntaxes/l5.tmLanguage.json" },
+      { "language": "registry", "scopeName": "source.registry", "path": "./syntaxes/registry.tmLanguage.json" }
+    ],
+    "commands": [
+      { "command": "sdd.render",          "title": "SDD: Render Test Artifacts" },
+      { "command": "sdd.validate",        "title": "SDD: Validate All Layers" },
+      { "command": "sdd.coverage",        "title": "SDD: Show Coverage Matrix" },
+      { "command": "sdd.previewMarkdown", "title": "SDD: Preview L1 as Markdown" }
+    ],
+    "configuration": {
+      "title": "Spec-Driven Development",
+      "properties": {
+        "sdd.llm.provider": {
+          "type": "string",
+          "enum": ["anthropic", "openai", "ollama"],
+          "default": "anthropic",
+          "description": "LLM provider for SDD transformations"
+        },
+        "sdd.llm.model": {
+          "type": "string",
+          "description": "Model name for the selected provider"
+        },
+        "sdd.llm.ollamaBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Base URL for Ollama service"
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "vscode-languageclient": "^9.0.0",
+    "@sdd/l1": "*",
+    "@sdd/l2": "*",
+    "@sdd/l3": "*",
+    "@sdd/l4": "*",
+    "@sdd/l5": "*",
+    "@sdd/languages-registry": "*",
+    "langium": "^3.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  }
+}

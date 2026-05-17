@@ -1,0 +1,10 @@
+{
+  "projectName": "Registry",
+  "languages": [{
+    "id": "registry",
+    "grammar": "src/grammar/registry.langium",
+    "fileExtensions": [".global.registry", ".bc.registry"],
+    "textMate": { "out": "../../vscode-extension/syntaxes/registry.tmLanguage.json" }
+  }],
+  "out": "src/generated"
+}

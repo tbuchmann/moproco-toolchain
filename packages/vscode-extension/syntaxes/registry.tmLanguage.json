@@ -1,0 +1,62 @@
+{
+  "name": "registry",
+  "scopeName": "source.registry",
+  "fileTypes": [
+    ".global.registry",
+    ".bc.registry"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "name": "keyword.control.registry",
+      "match": "\\b(L2|L3|L4|L5|all|bounded-context|bounded-contexts|consumer|contracts|defaults|deterministic|e2e|exclude|filter|fixtures|framework|from|include|inherits|integration|language|llm-assisted|lossy|lossy-accept|mode|output|pact|pipeline|provider|registry|renderer|renderer-registry|renderer-types|rules|scope|sealed-rules|steps|style|tags|type|unit|version)\\b"
+    },
+    {
+      "name": "string.quoted.double.registry",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.registry",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.registry"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.registry"
+            }
+          }
+        },
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.registry"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.registry"
+        }
+      ]
+    },
+    "string-character-escape": {
+      "name": "constant.character.escape.registry",
+      "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\\{[0-9A-Fa-f]+\\}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)"
+    }
+  }
+}

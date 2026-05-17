@@ -1,0 +1,43 @@
+{
+  "name": "@sdd/cli",
+  "version": "0.0.1",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "sdd": "./dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/main.js",
+      "types": "./dist/main.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/main.ts --format esm --dts --clean",
+    "dev": "tsup src/main.ts --format esm --dts --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "glob": "^11.0.0",
+    "js-yaml": "^4.1.0",
+    "vscode-uri": "^3.0.8",
+    "langium": "^3.0.0",
+    "@sdd/core": "*",
+    "@sdd/llm": "*",
+    "@sdd/traceability": "*",
+    "@sdd/l1": "*",
+    "@sdd/l2": "*",
+    "@sdd/l3": "*",
+    "@sdd/l4": "*",
+    "@sdd/l5": "*",
+    "@sdd/languages-registry": "*"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0",
+    "@types/js-yaml": "^4.0.9"
+  }
+}

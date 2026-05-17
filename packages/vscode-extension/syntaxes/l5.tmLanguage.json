@@ -1,0 +1,61 @@
+{
+  "name": "l5",
+  "scopeName": "source.l5",
+  "fileTypes": [
+    ".l5.spec"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "name": "keyword.control.l5",
+      "match": "\\b(Boolean|DELETE|Date|DateTime|Duration|Float|GET|Int|PATCH|POST|PUT|String|UUID|api|base_path|endpoint|entity|extends|immutable|list|maps_to|optional|path|query|ref|request|required|response|schema|state_machine|tags|version)\\b"
+    },
+    {
+      "name": "string.quoted.double.l5",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.l5",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.l5"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.l5"
+            }
+          }
+        },
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.l5"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.l5"
+        }
+      ]
+    },
+    "string-character-escape": {
+      "name": "constant.character.escape.l5",
+      "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\\{[0-9A-Fa-f]+\\}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)"
+    }
+  }
+}

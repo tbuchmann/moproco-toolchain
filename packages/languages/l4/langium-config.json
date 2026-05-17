@@ -1,0 +1,10 @@
+{
+  "projectName": "L4",
+  "languages": [{
+    "id": "l4",
+    "grammar": "src/grammar/l4.langium",
+    "fileExtensions": [".l4.spec"],
+    "textMate": { "out": "../../vscode-extension/syntaxes/l4.tmLanguage.json" }
+  }],
+  "out": "src/generated"
+}

@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Langium-generated — never commit, regenerated in CI via `langium generate`
+src/generated/
+
+# SDD runtime
+.sdd/
+*.trace.json.bak
+
+# Env / secrets
+.env
+.env.local
+*.local
+
+# Test results (committed: .traceability/register.json; ignored: results/)
+.traceability/results/
+
+# Editor
+.vscode/settings.json
+.idea/
+*.sw?
